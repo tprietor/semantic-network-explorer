@@ -27,27 +27,35 @@ export function NavRail() {
   const tab = useSelectionStore((state) => state.tab);
   const setTab = useSelectionStore((state) => state.setTab);
   const { containerRef, indicatorRef } = useSlidingIndicator<HTMLElement>(tab);
+  const [dashboard, ...networkViews] = VIEWS;
+  function renderView(view: (typeof VIEWS)[number]) {
+    return (
+      <button
+        key={view.id}
+        type="button"
+        className="rail-btn"
+        aria-label={t(view.label)}
+        aria-current={tab === view.id ? "page" : undefined}
+        onClick={() => setTab(view.id)}
+      >
+        {view.icon}
+        <span className="tip" role="tooltip">
+          {t(view.label)}
+        </span>
+      </button>
+    );
+  }
+
   return (
     <nav className="rail" aria-label={t("nav.views")} ref={containerRef}>
       <span className="nav-indicator rail-indicator" ref={indicatorRef} aria-hidden="true" />
       <span className="rail-logo" data-tip={t("app.title")}>
         <LogoIcon />
       </span>
-      {VIEWS.map((view) => (
-        <button
-          key={view.id}
-          type="button"
-          className="rail-btn"
-          aria-label={t(view.label)}
-          aria-current={tab === view.id ? "page" : undefined}
-          onClick={() => setTab(view.id)}
-        >
-          {view.icon}
-          <span className="tip" role="tooltip">
-            {t(view.label)}
-          </span>
-        </button>
-      ))}
+      {renderView(dashboard)}
+      <div className="rail-network-group" data-active={tab !== dashboard.id || undefined}>
+        {networkViews.map(renderView)}
+      </div>
     </nav>
   );
 }

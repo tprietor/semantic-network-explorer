@@ -201,6 +201,40 @@ input[type="range"] {
   margin-bottom: 8px;
 }
 
+.rail-network-group {
+  display: grid;
+  gap: 4px;
+  padding: 4px;
+  margin-top: -4px;
+  border-radius: 999px;
+}
+
+.rail-network-group > .rail-btn:not(:first-child) {
+  display: none;
+}
+
+.rail-network-group:is([data-active], :hover, :focus-within) {
+  background: color-mix(in srgb, var(--surf), var(--tx) 10%);
+}
+
+:root:not([data-theme="claro"]) .rail-network-group:is([data-active], :hover, :focus-within) {
+  background: var(--bg);
+}
+
+.rail-network-group:is([data-active], :hover, :focus-within) > .rail-btn {
+  display: grid;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rail-network-group:is([data-active], :hover, :focus-within) > .rail-btn:not(:first-child) {
+    animation: rail-view-in 0.18s ease-out both;
+  }
+}
+
+@keyframes rail-view-in {
+  from { opacity: 0; }
+}
+
 .rail-btn {
   position: relative;
   width: 40px;
