@@ -34,13 +34,13 @@ export function NavRail() {
         key={view.id}
         type="button"
         className="rail-btn"
-        aria-label={t(view.label)}
+        aria-label={t(view.title)}
         aria-current={tab === view.id ? "page" : undefined}
         onClick={() => setTab(view.id)}
       >
         {view.icon}
         <span className="tip" role="tooltip">
-          {t(view.label)}
+          {t(view.title)}
         </span>
       </button>
     );

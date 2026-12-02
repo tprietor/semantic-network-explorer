@@ -133,8 +133,8 @@ const es = {
   "dashboard.storyEvidence": "Documentos por arista · {first} y {second}",
   "nav.network": "Red",
   "nav.evolution": "Evolución",
-  "nav.table": "Entidades",
-  "nav.networkTitle": "Red Semántica",
+  "nav.table": "Data Base",
+  "nav.networkTitle": "Explorador de red",
 
   "top.counts": " · {nodes} entidades · {edges} links · tamaño por {metric}",
   "top.period": "Período",
@@ -401,7 +401,7 @@ const es = {
   "evo.step2": "Hazlo en la base principal (la Mac de Tania) y resincroniza el servidor.",
   "evo.step3": "Vuelve a esta vista: los períodos se calculan solos.",
 
-  "table.aria": "Entidades",
+  "table.aria": "Data Base",
   "table.search": "⌕  Buscar entidad",
   "table.count": "entidades en pantalla de {t} · ordenadas por",
   "table.export": "Exportar CSV",
@@ -587,8 +587,8 @@ const en: Record<MessageKey, string> = {
   "dashboard.storyEvidence": "Documents per edge · {first} and {second}",
   "nav.network": "Network",
   "nav.evolution": "Evolution",
-  "nav.table": "Entities",
-  "nav.networkTitle": "Semantic Network",
+  "nav.table": "Data Base",
+  "nav.networkTitle": "Network Explorer",
 
   "top.counts": " · {nodes} entities · {edges} links · size by {metric}",
   "top.period": "Period",
@@ -855,7 +855,7 @@ const en: Record<MessageKey, string> = {
   "evo.step2": "Do it in the main database (Tania's Mac) and resync the server.",
   "evo.step3": "Come back to this view: periods are computed automatically.",
 
-  "table.aria": "Entities",
+  "table.aria": "Data Base",
   "table.search": "⌕  Search entity",
   "table.count": "entities on screen out of {t} · sorted by",
   "table.export": "Export CSV",
